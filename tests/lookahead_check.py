@@ -38,9 +38,8 @@ def decisions_for(year: int, end: str | None, signal: pd.DataFrame) -> pd.DataFr
     key = ("t" + first.index.astype(str)).to_series(index=first.index)
     lookup = pd.DataFrame({"ep_key": key.to_numpy(), "pair": first["pair"].to_numpy(),
                            "start": first["start"].to_numpy()})
-    feats = cp[["ep_key", "checkpoint", *FEATURES]]
-    out = dec.merge(lookup, on="ep_key").merge(feats, on=["ep_key", "checkpoint"])
-    return out.drop(columns=["ep_key", "remaining_pnl", "predicted_remaining"]).sort_values(
+    out = dec.merge(lookup, on="ep_key")  # decisions already carry the inputs
+    return out.drop(columns=["ep_key", "date", "remaining_pnl", "predicted_remaining"]).sort_values(
         ["pair", "start", "checkpoint"]).reset_index(drop=True)
 
 

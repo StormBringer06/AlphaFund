@@ -29,13 +29,23 @@ model) uses only data from before that year.
 | Average leverage | 3.4x | 3.4x |
 | Days flat because VIX < 12 | 275 | 36 |
 
+Against the **naive benchmark** (`pairs_model/naive.py`): the same pairs, with a
+fixed-window z-score sized `clip(-z/2, -1, 1)`, rebalanced daily, and no
+overlays, exits, VIX floor or leverage.
+
+| Sharpe | Development, gross | Development, net | **Holdout, gross** | **Holdout, net** |
+|---|---|---|---|---|
+| Naive benchmark | 0.49 | 0.27 | 0.58 | 0.34 |
+| **V7** | **0.61** | **0.27** | **0.76** | **0.50** |
+
 Net annual returns in the holdout: 2018 +1.7%, 2019 +4.9%, 2020 +5.0%,
 2021 +1.7%, 2022 +19.9%, 2023 +4.6%, 2024 −4.0%, 2025 −7.7%, 2026 +8.5%
 (to 20 Nov).
 
-Outputs are written to `results/`: summaries, yearly returns and Sharpe, exit
-decisions and the yearly signal parameters (daily results are written too but
-not committed).
+Outputs are written to `results/`: summaries and yearly returns and Sharpe (V7
+and naive), exit decisions with their inputs, and the yearly signal parameters
+(daily results are written too but not committed). `results.ipynb` charts V7
+against the naive benchmark.
 
 ## Quick start
 
@@ -176,6 +186,7 @@ pairs_model/
   signal.py                  signal (VIX overlay, low-vol boost) and its yearly parameter search
   exit_classifier.py         exit classifier: features, training, decisions
   vix_floor.py               flat book while VIX is below the floor
+  naive.py                   naive benchmark (fixed-window z-score)
   leverage.py                dynamic volatility-targeted leverage
   metrics.py                 portfolio statistics
 models/exit_ridge_weights.json   yearly exit models (2008-2026)

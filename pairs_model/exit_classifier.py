@@ -324,7 +324,7 @@ def ridge_decisions(models: dict, traded_cp: pd.DataFrame, years) -> pd.DataFram
         x = test[FEATURES].to_numpy(float)
         x = np.where(np.isfinite(x), x, mu)
         pred = ((x - mu) / sd) @ np.array(m["coef"]) + m["intercept"]
-        dec = test[["ep_key", "checkpoint", "remaining_pnl"]].copy()
+        dec = test[["ep_key", "checkpoint", "date", "remaining_pnl", *FEATURES]].copy()
         dec["predicted_remaining"] = pred
         dec["ridge<0"] = pred < 0
         out.append(dec)
